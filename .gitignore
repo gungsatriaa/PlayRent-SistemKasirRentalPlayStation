@@ -1,0 +1,18 @@
+# Hasil kompilasi Java
+*.class
+out/
+
+# File sementara dan pengaturan lokal IDE
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.iml
+*.swp
+*~
+
+# File sistem operasi
+.DS_Store
+Thumbs.db
+Desktop.ini
