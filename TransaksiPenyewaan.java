@@ -6,7 +6,7 @@ public class TransaksiPenyewaan {
     public String kodeUnit;
     public String jenisPlayStation;
     public int tarifPerHari;
-    public int durasiPenyewaan; // Jumlah hari sewa.
+    public int durasiPenyewaan;
     public int totalBiaya;
     public LocalDate tanggalPenyewaan;
     public LocalDate tanggalPenyelesaian;

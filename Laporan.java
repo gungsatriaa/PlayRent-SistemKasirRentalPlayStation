@@ -1,4 +1,5 @@
 import java.time.LocalDate;
+import java.util.Scanner;
 
 public class Laporan {
     public DataAplikasi dataAplikasi;
@@ -7,31 +8,30 @@ public class Laporan {
         this.dataAplikasi = dataAplikasi;
     }
 
+    public void tampilkanMenuLaporanPendapatan(Scanner pemindai) {
+        System.out.println("Menu laporan pendapatan belum tersedia.");
+    }
+
     public void tampilkanLaporanHarian(LocalDate tanggal) {
-        // TODO Ringkas transaksi selesai berdasarkan tanggal penyelesaian.
-        System.out.println("Laporan harian belum diimplementasikan.");
+        System.out.println("Laporan harian belum tersedia.");
     }
 
     public void tampilkanLaporanBulanan(int bulan, int tahun) {
-        // TODO Ringkas transaksi selesai berdasarkan bulan dan tahun penyelesaian.
-        System.out.println("Laporan bulanan belum diimplementasikan.");
+        System.out.println("Laporan bulanan belum tersedia.");
     }
 
     public int hitungTotalPendapatan() {
-        // TODO Jumlahkan biaya transaksi yang selesai dan dibayar.
-        System.out.println("Total pendapatan belum diimplementasikan.");
+        System.out.println("Total pendapatan belum tersedia.");
         return 0;
     }
 
     public int hitungJumlahTransaksi() {
-        // TODO Hitung semua transaksi yang telah tercatat.
-        System.out.println("Jumlah transaksi belum diimplementasikan.");
+        System.out.println("Jumlah transaksi belum tersedia.");
         return 0;
     }
 
     public String cariKodeUnitPalingSeringDisewa() {
-        // TODO Bandingkan jumlah penyewaan per kode unit.
-        System.out.println("Laporan unit paling sering disewa belum diimplementasikan.");
+        System.out.println("Laporan unit paling sering disewa belum tersedia.");
         return null;
     }
 }

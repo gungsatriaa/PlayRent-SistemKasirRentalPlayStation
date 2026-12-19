@@ -6,8 +6,7 @@ public class Autentikasi {
     }
 
     public Pengguna masuk(String namaPengguna, String kataSandi) {
-        // TODO Cocokkan kedua masukan dengan akun pegawai yang sama.
-        System.out.println("Autentikasi belum diimplementasikan.");
+        System.out.println("Autentikasi belum tersedia.");
         return null;
     }
 }

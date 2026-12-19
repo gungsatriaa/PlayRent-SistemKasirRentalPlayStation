@@ -1,4 +1,5 @@
 import java.time.LocalDate;
+import java.util.Scanner;
 
 public class PengelolaanTransaksi {
     public DataAplikasi dataAplikasi;
@@ -9,39 +10,41 @@ public class PengelolaanTransaksi {
         this.pengelolaanUnit = pengelolaanUnit;
     }
 
+    public void layaniPenyewaan(Scanner pemindai) {
+        System.out.println("Layar penyewaan belum tersedia.");
+    }
+
+    public void layaniPengembalian(Scanner pemindai) {
+        System.out.println("Layar pengembalian belum tersedia.");
+    }
+
     public void tampilkanUnitTersedia() {
-        // TODO Tampilkan unit yang dapat dipilih untuk penyewaan.
-        System.out.println("Daftar unit tersedia belum diimplementasikan.");
+        System.out.println("Daftar unit tersedia belum tersedia.");
     }
 
     public TransaksiPenyewaan buatPenyewaan(String kodeTransaksi, String namaPelanggan,
             String kodeUnit, int durasiPenyewaan, LocalDate tanggalPenyewaan) {
-        // TODO Validasi data sewa dan durasi dalam hari sebelum menyimpan transaksi dan mengubah status unit.
-        System.out.println("Penyewaan belum diimplementasikan.");
+        System.out.println("Penyewaan belum tersedia.");
         return null;
     }
 
     public int hitungTotalBiaya(int tarifPerHari, int durasiPenyewaan) {
-        // TODO Hitung biaya berdasarkan tarif per hari dan durasi dalam hari.
-        System.out.println("Penghitungan biaya belum diimplementasikan.");
+        System.out.println("Penghitungan biaya belum tersedia.");
         return 0;
     }
 
     public TransaksiPenyewaan cariTransaksi(String kodeTransaksi) {
-        // TODO Cari transaksi berdasarkan kode pada daftar transaksi bersama.
-        System.out.println("Pencarian transaksi belum diimplementasikan.");
+        System.out.println("Pencarian transaksi belum tersedia.");
         return null;
     }
 
     public boolean prosesPengembalian(String kodeTransaksi, LocalDate tanggalPenyelesaian,
             boolean sudahDibayar) {
-        // TODO Periksa transaksi dan pembayaran sebelum mencatat penyelesaian dan melepas unit.
-        System.out.println("Pengembalian belum diimplementasikan.");
+        System.out.println("Pengembalian belum tersedia.");
         return false;
     }
 
     public void tampilkanRiwayatTransaksi() {
-        // TODO Tampilkan transaksi dan statusnya.
-        System.out.println("Riwayat transaksi belum diimplementasikan.");
+        System.out.println("Riwayat transaksi belum tersedia.");
     }
 }
