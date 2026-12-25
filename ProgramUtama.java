@@ -1,15 +1,15 @@
 import java.util.Scanner;
 
 public class ProgramUtama {
-    public Scanner pemindai;
+    public Scanner input;
     public Autentikasi autentikasi;
     public PengelolaanUnit pengelolaanUnit;
     public PengelolaanTransaksi pengelolaanTransaksi;
     public Laporan laporan;
     public Pengguna penggunaAktif;
 
-    public ProgramUtama(DataAplikasi dataAplikasi, Scanner pemindai) {
-        this.pemindai = pemindai;
+    public ProgramUtama(DataAplikasi dataAplikasi, Scanner input) {
+        this.input = input;
         autentikasi = new Autentikasi(dataAplikasi);
         pengelolaanUnit = new PengelolaanUnit(dataAplikasi);
         pengelolaanTransaksi = new PengelolaanTransaksi(dataAplikasi, pengelolaanUnit);
@@ -17,11 +17,10 @@ public class ProgramUtama {
     }
 
     public static void main(String[] argumen) {
-        try (Scanner pemindai = new Scanner(System.in)) {
-            DataAplikasi dataAplikasi = new DataAplikasi();
-            ProgramUtama program = new ProgramUtama(dataAplikasi, pemindai);
-            program.jalankan();
-        }
+        Scanner input = new Scanner(System.in);
+        DataAplikasi dataAplikasi = new DataAplikasi();
+        ProgramUtama program = new ProgramUtama(dataAplikasi, input);
+        program.jalankan();
     }
 
     public void jalankan() {

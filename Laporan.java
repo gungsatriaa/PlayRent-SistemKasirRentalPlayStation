@@ -8,7 +8,7 @@ public class Laporan {
         this.dataAplikasi = dataAplikasi;
     }
 
-    public void tampilkanMenuLaporanPendapatan(Scanner pemindai) {
+    public void tampilkanMenuLaporanPendapatan(Scanner input) {
         System.out.println("Menu laporan pendapatan belum tersedia.");
     }
 

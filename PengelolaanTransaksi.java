@@ -10,11 +10,11 @@ public class PengelolaanTransaksi {
         this.pengelolaanUnit = pengelolaanUnit;
     }
 
-    public void layaniPenyewaan(Scanner pemindai) {
+    public void layaniPenyewaan(Scanner input) {
         System.out.println("Layar penyewaan belum tersedia.");
     }
 
-    public void layaniPengembalian(Scanner pemindai) {
+    public void layaniPengembalian(Scanner input) {
         System.out.println("Layar pengembalian belum tersedia.");
     }
 

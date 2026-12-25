@@ -7,7 +7,7 @@ public class PengelolaanUnit {
         this.dataAplikasi = dataAplikasi;
     }
 
-    public void tampilkanMenuDataPlayStation(Scanner pemindai) {
+    public void tampilkanMenuDataPlayStation(Scanner input) {
         System.out.println("Menu data PlayStation belum tersedia.");
     }
 
