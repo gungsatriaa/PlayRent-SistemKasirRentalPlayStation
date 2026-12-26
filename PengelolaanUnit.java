@@ -25,7 +25,7 @@ public class PengelolaanUnit {
 
             switch (pilihan) {
                 case 0 :
-                    System.out.println("Belum Tersedia");
+                    System.out.println("Kembali ke menu utama");
                     break;
                 
                 case 1 :
@@ -67,6 +67,33 @@ public class PengelolaanUnit {
                         System.out.println("Data unit berhasil diubah");
                     } else {
                         System.out.println("Kode unit tidak ditemukan!");
+                    }
+                    break;
+
+                case 4 :
+                    System.out.print("Kode unit yang ingin dihapus: ");
+                    String kodeHapus = input.nextLine();
+
+                    if (hapusUnit(kodeHapus)) {
+                        System.out.println("Unit berhasil dihapus");
+                    } else {
+                        System.out.println("Kode unit tidak ditemukan!");
+                    }
+                    break;
+
+                case 5 :
+                    System.out.print("Kode unit yang dicari: ");
+                    String kodeCari = input.nextLine();
+
+                    UnitPlayStation hasilCari = cariUnit(kodeCari);
+
+                    if (hasilCari == null) {
+                        System.out.println("Kode unit tidak ditemukan!");
+                    } else {
+                        System.out.println("Kode unit: " + hasilCari.kodeUnit);
+                        System.out.println("Jenis PlayStation: " + hasilCari.jenisPlayStation);
+                        System.out.println("Tarif per hari: Rp" + hasilCari.tarifPerHari);
+                        System.out.println("Tersedia: " + hasilCari.tersedia);
                     }
                     break;
                 
