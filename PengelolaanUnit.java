@@ -12,7 +12,18 @@ public class PengelolaanUnit {
     }
 
     public void tampilkanDaftarUnit() {
-        System.out.println("Daftar unit belum tersedia.");
+        if (dataAplikasi.daftarUnit.isEmpty()) {
+            System.out.println("Belum ada unit PlayStation");
+            return;
+        }
+
+        for (UnitPlayStation unit : dataAplikasi.daftarUnit) {
+            System.out.println("Kode unit: " + unit.kodeUnit);
+            System.out.println("Jenis PlayStation: " + unit.jenisPlayStation);
+            System.out.println("Tarif per hari: Rp" + unit.tarifPerHari);
+            System.out.println("Tersedia: " + unit.tersedia);
+            System.out.println("------------------------------");
+        }
     }
 
     public boolean tambahUnit(UnitPlayStation unit) {
@@ -31,7 +42,11 @@ public class PengelolaanUnit {
     }
 
     public UnitPlayStation cariUnit(String kodeUnit) {
-        System.out.println("Pencarian unit belum tersedia.");
+        for (UnitPlayStation unit : dataAplikasi.daftarUnit) {
+            if (unit.kodeUnit.equals(kodeUnit)) {
+                return unit;
+            }
+        }
         return null;
     }
 }
