@@ -8,7 +8,72 @@ public class PengelolaanUnit {
     }
 
     public void tampilkanMenuDataPlayStation(Scanner input) {
-        System.out.println("Menu data PlayStation belum tersedia.");
+        int pilihan;
+
+        do {
+            System.out.println("=== MANAJEMEN UNIT PLAYSTATION ===");
+            System.out.println("1. Tampilkan Data Unit");
+            System.out.println("2. Tambah Unit PlayStation");
+            System.out.println("3. Ubah Data Unit");
+            System.out.println("4. Hapus Unit");
+            System.out.println("5. Cari Unit");
+            System.out.println("0. Kembali ke Menu Utama");
+            System.out.print("Pilih menu: ");
+
+            pilihan = input.nextInt();
+            input.nextLine();
+
+            switch (pilihan) {
+                case 0 :
+                    System.out.println("Belum Tersedia");
+                    break;
+                
+                case 1 :
+                    tampilkanDaftarUnit();
+                    break;
+
+                case 2 :
+                    System.out.print("Kode unit: ");
+                    String kodeUnit = input.nextLine();
+
+                    System.out.print("Jenis PlayStation: ");
+                    String jenisPlayStation = input.nextLine();
+
+                    System.out.print("Tarif per hari: ");
+                    int tarifPerHari = input.nextInt();
+                    input.nextLine();
+
+                    UnitPlayStation unitBaru = new UnitPlayStation(kodeUnit, jenisPlayStation, tarifPerHari, true);
+
+                    if (tambahUnit(unitBaru)) {
+                        System.out.println("Unit berhasil ditambahkan");
+                    } else {
+                        System.out.println("Kode unit sudah digunakan!");
+                    }
+                    break;
+
+                case 3 :
+                    System.out.print("Kode unit yang ingin diubah: ");
+                    String kodeUbah = input.nextLine();
+
+                    System.out.print("Jenis PlayStation baru: ");
+                    String jenisBaru = input.nextLine();
+
+                    System.out.print("Tarif per hari baru: ");
+                    int tarifBaru = input.nextInt();
+                    input.nextLine();
+
+                    if (ubahUnit(kodeUbah, jenisBaru, tarifBaru)) {
+                        System.out.println("Data unit berhasil diubah");
+                    } else {
+                        System.out.println("Kode unit tidak ditemukan!");
+                    }
+                    break;
+                
+                default :
+                    System.out.println("Pilihan tidak valid!");
+            }
+        } while (pilihan != 0);
     }
 
     public void tampilkanDaftarUnit() {
@@ -27,18 +92,34 @@ public class PengelolaanUnit {
     }
 
     public boolean tambahUnit(UnitPlayStation unit) {
-        System.out.println("Penambahan unit belum tersedia.");
-        return false;
+        if (cariUnit(unit.kodeUnit) != null) {
+            return false;
+        }
+        dataAplikasi.daftarUnit.add(unit);
+        return true;
     }
 
     public boolean ubahUnit(String kodeUnit, String jenisPlayStation, int tarifPerHari) {
-        System.out.println("Pengubahan unit belum tersedia.");
-        return false;
+        UnitPlayStation unit = cariUnit(kodeUnit);
+
+        if (unit == null) {
+            return false;
+        }
+
+        unit.jenisPlayStation = jenisPlayStation;
+        unit.tarifPerHari = tarifPerHari;
+        return true;
     }
 
     public boolean hapusUnit(String kodeUnit) {
-        System.out.println("Penghapusan unit belum tersedia.");
-        return false;
+        UnitPlayStation unit = cariUnit(kodeUnit);
+
+        if (unit == null) {
+            return false;
+        }
+
+        dataAplikasi.daftarUnit.remove(unit);
+        return true;
     }
 
     public UnitPlayStation cariUnit(String kodeUnit) {
