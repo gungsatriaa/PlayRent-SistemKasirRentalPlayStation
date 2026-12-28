@@ -1,6 +1,8 @@
 
 *.class
 out/
+output/
+RANCANGAN FITUR.md
 
 .idea/
 .vscode/

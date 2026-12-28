@@ -11,7 +11,7 @@ public class PengelolaanUnit {
         int pilihan;
 
         do {
-            System.out.println("=== MANAJEMEN UNIT PLAYSTATION ===");
+            System.out.println("\n=== MANAJEMEN UNIT PLAYSTATION ===");
             System.out.println("1. Tampilkan Data Unit");
             System.out.println("2. Tambah Unit PlayStation");
             System.out.println("3. Ubah Data Unit");
@@ -33,7 +33,7 @@ public class PengelolaanUnit {
                     break;
 
                 case 2 :
-                    System.out.print("Kode unit: ");
+                    System.out.print("\nKode unit: ");
                     String kodeUnit = input.nextLine();
 
                     System.out.print("Jenis PlayStation: ");
@@ -42,6 +42,14 @@ public class PengelolaanUnit {
                     System.out.print("Tarif per hari: ");
                     int tarifPerHari = input.nextInt();
                     input.nextLine();
+
+                    if (kodeUnit.isEmpty() || jenisPlayStation.isEmpty()) {
+                        System.out.println("Kode dan jenis PlayStation tidak boleh kosong.");
+                        break;
+                    } else if (tarifPerHari <= 0) {
+                        System.out.println("Tarif per hari harus lebih dari 0.");
+                        break;
+                    }
 
                     UnitPlayStation unitBaru = new UnitPlayStation(kodeUnit, jenisPlayStation, tarifPerHari, true);
 
@@ -53,7 +61,7 @@ public class PengelolaanUnit {
                     break;
 
                 case 3 :
-                    System.out.print("Kode unit yang ingin diubah: ");
+                    System.out.print("\nKode unit yang ingin diubah: ");
                     String kodeUbah = input.nextLine();
 
                     System.out.print("Jenis PlayStation baru: ");
@@ -63,7 +71,11 @@ public class PengelolaanUnit {
                     int tarifBaru = input.nextInt();
                     input.nextLine();
 
-                    if (ubahUnit(kodeUbah, jenisBaru, tarifBaru)) {
+                    if (kodeUbah.isEmpty() || jenisBaru.isEmpty()) {
+                        System.out.println("Kode dan jenis PlayStation tidak boleh kosong.");
+                    } else if (tarifBaru <= 0) {
+                        System.out.println("Tarif per hari harus lebih dari 0.");
+                    } else if (ubahUnit(kodeUbah, jenisBaru, tarifBaru)) {
                         System.out.println("Data unit berhasil diubah");
                     } else {
                         System.out.println("Kode unit tidak ditemukan!");
@@ -71,7 +83,7 @@ public class PengelolaanUnit {
                     break;
 
                 case 4 :
-                    System.out.print("Kode unit yang ingin dihapus: ");
+                    System.out.print("\nKode unit yang ingin dihapus: ");
                     String kodeHapus = input.nextLine();
 
                     if (hapusUnit(kodeHapus)) {
@@ -105,12 +117,12 @@ public class PengelolaanUnit {
 
     public void tampilkanDaftarUnit() {
         if (dataAplikasi.daftarUnit.isEmpty()) {
-            System.out.println("Belum ada unit PlayStation");
+            System.out.println("Belum ada unit PlayStation!");
             return;
         }
 
         for (UnitPlayStation unit : dataAplikasi.daftarUnit) {
-            System.out.println("Kode unit: " + unit.kodeUnit);
+            System.out.println("\nKode unit: " + unit.kodeUnit);
             System.out.println("Jenis PlayStation: " + unit.jenisPlayStation);
             System.out.println("Tarif per hari: Rp" + unit.tarifPerHari);
             System.out.println("Tersedia: " + unit.tersedia);
