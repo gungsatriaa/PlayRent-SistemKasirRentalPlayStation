@@ -6,7 +6,11 @@ public class Autentikasi {
     }
 
     public Pengguna masuk(String namaPengguna, String kataSandi) {
-        System.out.println("Autentikasi belum tersedia.");
+        for (Pengguna pengguna : dataAplikasi.daftarPengguna) {
+            if (pengguna.namaPengguna.equals(namaPengguna) && pengguna.kataSandi.equals(kataSandi)) {
+                return pengguna;
+            }
+        }
         return null;
     }
 }

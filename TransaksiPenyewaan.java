@@ -1,5 +1,3 @@
-import java.time.LocalDate;
-
 public class TransaksiPenyewaan {
     public String kodeTransaksi;
     public String namaPelanggan;
@@ -8,13 +6,11 @@ public class TransaksiPenyewaan {
     public int tarifPerHari;
     public int durasiPenyewaan;
     public int totalBiaya;
-    public LocalDate tanggalPenyewaan;
-    public LocalDate tanggalPenyelesaian;
+    public String tanggalPenyewaan;
+    public String tanggalPenyelesaian;
     public boolean selesai;
 
-    public TransaksiPenyewaan(String kodeTransaksi, String namaPelanggan, String kodeUnit,
-            String jenisPlayStation, int tarifPerHari, int durasiPenyewaan, int totalBiaya,
-            LocalDate tanggalPenyewaan, LocalDate tanggalPenyelesaian, boolean selesai) {
+    public TransaksiPenyewaan(String kodeTransaksi, String namaPelanggan, String kodeUnit, String jenisPlayStation, int tarifPerHari, int durasiPenyewaan, int totalBiaya, String tanggalPenyewaan, String tanggalPenyelesaian, boolean selesai) {
         this.kodeTransaksi = kodeTransaksi;
         this.namaPelanggan = namaPelanggan;
         this.kodeUnit = kodeUnit;

@@ -9,5 +9,7 @@ public class DataAplikasi {
         daftarPengguna = new ArrayList<>();
         daftarUnit = new ArrayList<>();
         daftarTransaksi = new ArrayList<>();
+
+        daftarPengguna.add(new Pengguna("1", "admin", "admin123", "Admin Sistem"));
     }
 }
